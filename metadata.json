@@ -1,0 +1,6 @@
+{
+  "name": "Haven Hub",
+  "description": "منصة Haven Hub لاستضافة وإدارة سكربتات روبلوكس النصية الخام مع تسجيل دخول ديسكورد ولوحة تحكم للمشرفين عبر معرفات ديسكورد.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

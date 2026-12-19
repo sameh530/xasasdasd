@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Cairo", "Outfit", system-ui, -apple-system, sans-serif;
+  --font-display: "Outfit", "Cairo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0b0e14;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0b0e14;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(225, 29, 53, 0.32);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #fb5265;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision architectural surface (single elevation depth) */
+.haven-surface {
+  background-color: #111622;
+  border: 1px solid rgba(226, 232, 240, 0.08);
+}
+
+.haven-surface-elevated {
+  background-color: #141a28;
+  border: 1px solid rgba(226, 232, 240, 0.11);
+  box-shadow: 0 28px 64px -32px rgba(2, 6, 23, 0.85);
+}
+
+/* Subtle architectural blueprint cross-grid */
+.haven-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 82%);
+}
+
+/* Editorial card hover transition (compositor-only, <= 180ms) */
+.haven-card {
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.haven-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(225, 29, 53, 0.32);
+}
+
+/* Precision Command Search Dock */
+.haven-command-bar {
+  transition:
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.haven-command-bar:focus-within {
+  border-color: rgba(251, 82, 101, 0.65);
+  box-shadow: 0 0 0 3px rgba(225, 29, 53, 0.16);
+}
+
+/* Brief live arrival highlight when a real-time SSE event arrives */
+@keyframes havenLiveFlash {
+  0% {
+    background-color: rgba(225, 29, 53, 0.18);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.haven-live-flash {
+  animation: havenLiveFlash 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Precision cool-slate scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0e14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.44);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Haven Hub brand refresh — obsidian surfaces, signal-red accents, and accessible focus. */
+:root {
+  color-scheme: dark;
+  --haven-bg: #09090b;
+  --haven-panel: #111114;
+  --haven-panel-raised: #17171c;
+  --haven-border: rgba(255, 255, 255, 0.09);
+  --haven-red: #e11d35;
+  --haven-red-bright: #fb5265;
+}
+
+html { background: var(--haven-bg); }
+body {
+  background:
+    radial-gradient(ellipse 70% 35% at 50% -12%, rgba(225, 29, 53, 0.14), transparent 70%),
+    var(--haven-bg);
+}
+
+::selection { background: rgba(225, 29, 53, 0.35); color: #fff; }
+:focus-visible { outline-color: #fb5265; }
+
+.haven-surface {
+  background: linear-gradient(145deg, rgba(24, 24, 29, 0.96), rgba(15, 15, 18, 0.98));
+  border-color: var(--haven-border);
+}
+.haven-surface-elevated {
+  background: linear-gradient(145deg, #1b1b21, #111115);
+  border-color: rgba(255,255,255,.12);
+  box-shadow: 0 24px 70px -38px rgba(0,0,0,.95), 0 1px 0 rgba(255,255,255,.035) inset;
+}
+.haven-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.035) 1px, transparent 1px);
+}
+.haven-card { transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.haven-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(225,29,53,.45);
+  box-shadow: 0 16px 42px -30px rgba(225,29,53,.45);
+}
+.haven-command-bar:focus-within {
+  border-color: rgba(251,82,101,.75);
+  box-shadow: 0 0 0 3px rgba(225,29,53,.16), 0 12px 35px -24px rgba(225,29,53,.55);
+}
+
+/* Better touch targets and readable controls on small screens. */
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; }
+input, select, textarea { accent-color: var(--haven-red); }
+
+@media (max-width: 640px) {
+  #catalog { scroll-margin-top: 5rem; }
+  .haven-card:hover { transform: none; }
+}
